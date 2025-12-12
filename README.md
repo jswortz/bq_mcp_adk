@@ -2,12 +2,22 @@
 
 This project implements a Google ADK agent that interfaces with BigQuery using the Model Context Protocol (MCP). It uses the `mcp-toolbox` binary as an MCP server to provide BigQuery tools to the agent.
 
+## Demo
+
+![BigQuery Agent Demo](bq_agent_demo.gif)
+
+## Architecture
+
+![Architecture Diagram](architecture_diagram.png)
+
 ## Prerequisites
 
 - Python 3.12+
 - `uv` package manager
 - Google Cloud credentials for a project with BigQuery access.
 - `mcp-toolbox` binary (downloaded to project root).
+  - Download: [`toolbox`](https://storage.googleapis.com/genai-toolbox/v0.7.0/linux/amd64/toolbox)
+  - Command: `curl -L -o toolbox https://storage.googleapis.com/genai-toolbox/v0.7.0/linux/amd64/toolbox && chmod +x toolbox`
 
 ## configuration
 
@@ -59,3 +69,17 @@ This script:
 
 - **404 Model Not Found**: Ensure the model defined in `agent.py` (currently `gemini-2.5-flash`) is available in your project and region.
 - **Authentication Errors**: Ensure you have valid application default credentials (`gcloud auth application-default login`) or a valid service account key available to the environment.
+
+## Project Structure
+
+```text
+.
+├── bq_mcp_adk
+│   ├── agent.py       # Defines the root_agent and MCP configuration
+│   └── __init__.py    # Exposes root_agent
+├── README.md          # Project documentation
+├── toolbox            # MCP server binary
+├── verify_agent.py    # Verification script for the agent
+├── pyproject.toml     # Project dependencies
+└── main.py            # Entry point (optional)
+```

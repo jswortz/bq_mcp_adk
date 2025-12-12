@@ -4,7 +4,7 @@ import os
 from dotenv import load_dotenv
 
 # Load the specific .env file provided by the user
-env_path = os.path.join(os.path.dirname(__file__), "bq_mcp_adk", ".adk", ".env")
+env_path = os.path.join(os.path.dirname(__file__), "bq_mcp_adk", ".env")
 load_dotenv(env_path)
 
 # Ensure BIGQUERY_PROJECT is set

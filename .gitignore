@@ -8,4 +8,7 @@ wheels/
 
 # Virtual environments
 .venv
-.env
+*/  .env
+toolbox
+sessionl.db
+bq_mcp_adk/.env
